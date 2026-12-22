@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Merge the Warriors</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="hud">
+  <header id="topbar">
+    <div class="chip gold"><span class="ico">🪙</span><span id="gold">0</span></div>
+    <h1>Merge the Warriors</h1>
+    <div class="right">
+      <div class="chip wave"><span class="ico">🚩</span>Wave <span id="wave">1</span></div>
+      <button id="resetBtn" title="Reset progress" aria-label="Reset progress">↺</button>
+    </div>
+  </header>
+
+  <div id="banner" aria-live="polite"></div>
+  <div id="toast" aria-live="polite"></div>
+
+  <div id="hint">Drag a warrior onto an identical warrior to merge them. Max level: Dragon Knight.</div>
+
+  <footer id="bottombar">
+    <button id="recruitBtn" class="btn">
+      <span class="big">Recruit Squire</span>
+      <span class="sub">Cost: <b id="recruitCost">10</b> gold</span>
+    </button>
+    <button id="battleBtn" class="btn primary">
+      <span class="big">Start Battle</span>
+      <span class="sub" id="battleSub">Wave 1</span>
+    </button>
+  </footer>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
