@@ -5,13 +5,17 @@ It is inspired by merge games on Poki, such as Merge Arena.
 
 ## Play
 
-Open `index.html` in a modern browser, or serve the folder with any static web server:
+Double-click `index.html` to open it in your browser. It works directly from disk.
+
+You can also serve the folder with any static web server:
 
 ```
 python -m http.server 8000
 ```
 
 Then open http://127.0.0.1:8000/
+
+The game needs internet access to load three.js from a CDN.
 
 ## How to play
 
@@ -27,8 +31,7 @@ Warrior levels: Squire, Knight, Mage (ranged), Paladin, Dragon Knight.
 
 ## Files
 
-- `index.html` - page and HUD markup
+- `index.html` - page, HUD markup and all game code (config, rules, three.js scene) in one module
 - `style.css` - HUD styles
-- `js/config.js` - unit, enemy and wave balance data
-- `js/game.js` - game rules and save/load (no rendering)
-- `js/main.js` - three.js scene, models, drag and drop and battle logic
+
+All game code is inline in `index.html` so that the game also runs when the file is opened directly from disk. Chrome blocks separate local module files on `file://` pages.
