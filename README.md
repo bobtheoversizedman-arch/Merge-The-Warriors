@@ -5,8 +5,8 @@ It is built with plain HTML, CSS and JavaScript, and three.js (r160) for the low
 
 ## Play
 
-Double-click `index.html` to open it in a browser. The file is self-contained (about 3.5 MB): the game code,
-three.js and the textures are embedded, so it works from disk and without internet.
+Double-click `index.html` to open it in a browser. The file is self-contained (about 10.3 MB): the game code,
+three.js and five high-resolution textures are embedded, so it works from disk and without internet.
 
 You can also serve the folder:
 
@@ -29,7 +29,10 @@ Then open http://127.0.0.1:8000/
   - Crimson trash can: delete the unit.
   - Locked tile or outside the grid: the unit snaps back in 200 ms.
 - **Click a locked tile** or press **ADD SLOT** to unlock a tile (60 gold, x1.35 per extra tile, up to 20 tiles).
+- **Enemy preview:** the far grid shows the enemy army of the next wave before you fight, so you can plan your merge.
+  Hover over the PvP button to preview the rival army instead.
 - **FIGHT** starts the wave. Your army fights the red enemy army automatically.
+- **Shortcuts:** B = buy, Space = fight, 1/2/3 = spells (in combat), S = battle speed.
 - If you lose, your formation is restored and you get 25% of the wave gold, so you can always retry.
 - Progress is saved in the browser (localStorage).
 
@@ -47,6 +50,7 @@ Footman (melee), Archer (ranged), Mage (ranged splash), Giant (heavy melee cleav
 
 - Units have mass. Hits, cleaves, explosions and spells push units with impulses (`ImpulseForce / mass`) and ground friction
   brings them to rest: 0.85 on stone, 0.95 on ice. Units also collide as circles and pass momentum to each other.
+- **Battle speed:** the button in the mana bar (or the S key) switches between 1x, 2x and 3x.
 - **Commander Mana** (0-100, +12 per second) powers 3 spells:
   - **Meteor Strike (45):** tap the floor. After a 0.6 s warning ring, heavy AoE damage and a radial blast.
   - **War Horn (35):** instant. 4 s of +45% attack speed, +30% move speed and golden weapons for all allies.
@@ -56,12 +60,15 @@ Footman (melee), Archer (ranged), Mage (ranged splash), Giant (heavy melee cleav
 
 - **Waves 1-5 Sunlit Stone Courtyard**, **waves 6-10 Frostpeak Citadel** (ice ground), **wave 11+ Obsidian Caldera**
   (purple rune tiles give +35% ATK to units standing on them).
+- Each biome has its own high-resolution ground texture, carved tile texture, sky colors, lights and weather
+  (sunlit pollen, falling snow, rising embers).
 - **Every 5th wave** a colossal boss appears (Iron Juggernaut, Frost Lich, Magma Behemoth) with a top boss HP bar and
   a telegraphed red ground slam every 6 seconds.
 - After beating a boss wave you pick 1 of 3 **Kingdom Relics**: Vampiric Steel, Heavy Impact, Double Recruit,
-  Arcane Overload, Golden Spoils.
+  Arcane Overload, Golden Spoils, Aegis Banner (+25% max HP for your units) and Battle Drums (+15% attack speed for your units).
 - **Treasury:** generates +2 gold per second (upgradeable up to 4 more levels). Click to collect.
 - **PvP Arena** (1 key): fight a named rival commander for bonus gold and a relic chest. Keys come from every 3rd wave win.
+- Sound: all sound effects and the background music loop are made live with the Web Audio API. The mute button turns both off.
 
 ## Rules added where the spec had no numbers
 
@@ -71,8 +78,9 @@ Footman (melee), Archer (ranged), Mage (ranged splash), Giant (heavy melee cleav
 - Boss stats: HP 680 x 2.0^(boss number - 1), ATK 40 x 1.8^(boss number - 1), mass 6.0.
 - Meteor damage: 70 x 1.15^(wave-1). Spell radii: Meteor 2.2 tiles, Frost Nova 2.5 tiles, boss slam 2.4 tiles.
 - Treasury: cap 40 + 20 per level, upgrade costs 100, 170, 290, 490 gold. Golden Spoils multiplies wave gold and Treasury ticks by 1.3.
-- PvP chest: a random relic you do not own yet, or +150 gold if you own all 5.
+- PvP chest: a random relic you do not own yet, or +150 gold if you own all 7.
+- Aegis Banner: friendly max HP x1.25. Battle Drums: friendly attack rate x1.15.
 
 ## Files
 
-- `index.html` - the whole game: page, styles, game code, three.js r160 (MIT) and textures (base64)
+- `index.html` - the whole game: page, styles, game code, three.js r160 (MIT) and five embedded PNG textures (base64)
