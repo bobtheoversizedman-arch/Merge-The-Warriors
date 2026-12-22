@@ -1,6 +1,6 @@
-# Kingdom Merge Arena
+# Kingdom Merge Arena: Tactician Edition
 
-A single-page 3D merge and auto-battler game for the browser, inspired by Merge Arena on Poki.
+A single-page 3D merge, tactics and physics auto-battler for the browser, inspired by Merge Arena on Poki.
 It is built with plain HTML, CSS and JavaScript, and three.js (r160) for the low-poly 3D look.
 
 ## Play
@@ -18,24 +18,60 @@ Then open http://127.0.0.1:8000/
 
 ## How to play
 
-- **Buy Unit** (25 gold, +10 gold each time) places a random level 1 unit on a free unlocked tile: Footman 45%, Archer 30%, Mage 15%, Giant 10%.
-- **Drag** a unit onto an identical unit (same type and level) to merge into level + 1 (max level 8).
-- Drag onto an empty unlocked tile to move, onto a different unit to swap, onto the trash can to remove it.
-- Dropping outside the grid or on a locked tile snaps the unit back.
-- **Click a locked tile** to unlock it with gold (50, 75, 100, ...).
-- **FIGHT** starts the wave: your army fights the red enemy army automatically. Win to get gold, XP and move to the next wave. Every 3rd wave also gives a PvP Key.
-- **PvP Arena** uses 1 key for a stronger fight with bonus gold and XP (does not change your wave).
-- If you lose, your formation is restored, you get 25% of the wave gold, and you can merge and retry.
+### Preparation phase (magnetic snap grid)
+
+- **Buy Unit** (25 gold, +10 gold each time) places a random level 1 unit on a free unlocked tile:
+  Footman 35%, Archer 25%, Mage 15%, Cleric 15%, Giant 10%.
+- **Drag** a unit: it lifts up and grows. The tile below the pointer glows lime when the drop is valid.
+  - Empty unlocked tile: move.
+  - Same type and same level: merge into level + 1 (max level 10). Stats: HP x2.12 and ATK x2.04 per level.
+  - Different unit or different level: swap.
+  - Crimson trash can: delete the unit.
+  - Locked tile or outside the grid: the unit snaps back in 200 ms.
+- **Click a locked tile** or press **ADD SLOT** to unlock a tile (60 gold, x1.35 per extra tile, up to 20 tiles).
+- **FIGHT** starts the wave. Your army fights the red enemy army automatically.
+- If you lose, your formation is restored and you get 25% of the wave gold, so you can always retry.
 - Progress is saved in the browser (localStorage).
 
-Units: Footman (melee), Archer (ranged), Mage (ranged splash), Giant (tank, melee splash).
-Stats scale with level: HP x2.15 and ATK x2.05 per level.
+### Grid synergies (cyan links and badges in preparation)
+
+- **Phalanx Wall:** 2+ horizontally adjacent Footmen or Giants get +20% damage reduction and +40% knockback resistance.
+- **Arcane Volley:** a Mage directly behind an Archer (same column) gives that Archer +25% magic damage on arrows and a small burn splash.
+- **Sanctuary Aura:** units orthogonally next to a Cleric start combat with a regenerating golden shield of 15% max HP.
+
+### Units
+
+Footman (melee), Archer (ranged), Mage (ranged splash), Giant (heavy melee cleave, mass 3.2), Cleric (heals the lowest-HP ally and grants brief knockback resistance).
+
+### Combat phase (inertia physics)
+
+- Units have mass. Hits, cleaves, explosions and spells push units with impulses (`ImpulseForce / mass`) and ground friction
+  brings them to rest: 0.85 on stone, 0.95 on ice. Units also collide as circles and pass momentum to each other.
+- **Commander Mana** (0-100, +12 per second) powers 3 spells:
+  - **Meteor Strike (45):** tap the floor. After a 0.6 s warning ring, heavy AoE damage and a radial blast.
+  - **War Horn (35):** instant. 4 s of +45% attack speed, +30% move speed and golden weapons for all allies.
+  - **Frost Nova (40):** tap the floor. Freezes enemies in a 2.5 tile radius for 2.5 s (icy cyan, almost no friction).
+
+### Biomes, bosses and relics
+
+- **Waves 1-5 Sunlit Stone Courtyard**, **waves 6-10 Frostpeak Citadel** (ice ground), **wave 11+ Obsidian Caldera**
+  (purple rune tiles give +35% ATK to units standing on them).
+- **Every 5th wave** a colossal boss appears (Iron Juggernaut, Frost Lich, Magma Behemoth) with a top boss HP bar and
+  a telegraphed red ground slam every 6 seconds.
+- After beating a boss wave you pick 1 of 3 **Kingdom Relics**: Vampiric Steel, Heavy Impact, Double Recruit,
+  Arcane Overload, Golden Spoils.
+- **Treasury:** generates +2 gold per second (upgradeable up to 4 more levels). Click to collect.
+- **PvP Arena** (1 key): fight a named rival commander for bonus gold and a relic chest. Keys come from every 3rd wave win.
 
 ## Rules added where the spec had no numbers
 
-- Wave gold: 50 x 1.20^(wave-1). Wave XP: 25 x 1.12^(wave-1). PvP gold: 90 x 1.20^(wave-1), XP: 30 x 1.12^(wave-1).
+- Wave gold: 55 x 1.20^(wave-1). Wave XP: 25 x 1.12^(wave-1). PvP gold: 90 x 1.20^(wave-1), XP: 30 x 1.12^(wave-1).
 - Player level: needs 100 + 60 x (level-1) XP per level. Each level up gives 25 x level gold.
-- Enemy waves: up to 9 units, enemy level goes up by 1 every 8 waves, enemy types widen as waves go on.
+- Enemy waves: 2 + 0.45 x wave units (max 9), enemy level goes up by 1 every 8 waves, enemy types widen after wave 5.
+- Boss stats: HP 680 x 2.0^(boss number - 1), ATK 40 x 1.8^(boss number - 1), mass 6.0.
+- Meteor damage: 70 x 1.15^(wave-1). Spell radii: Meteor 2.2 tiles, Frost Nova 2.5 tiles, boss slam 2.4 tiles.
+- Treasury: cap 40 + 20 per level, upgrade costs 100, 170, 290, 490 gold. Golden Spoils multiplies wave gold and Treasury ticks by 1.3.
+- PvP chest: a random relic you do not own yet, or +150 gold if you own all 5.
 
 ## Files
 
