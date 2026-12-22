@@ -5,7 +5,7 @@ It is inspired by merge games on Poki, such as Merge Arena.
 
 ## Play
 
-Double-click `index.html` to open it in your browser. It works directly from disk.
+Double-click `index.html` to open it in your browser. It works directly from disk and needs no internet connection.
 
 You can also serve the folder with any static web server:
 
@@ -14,8 +14,6 @@ python -m http.server 8000
 ```
 
 Then open http://127.0.0.1:8000/
-
-The game needs internet access to load three.js from a CDN.
 
 ## How to play
 
@@ -31,7 +29,7 @@ Warrior levels: Squire, Knight, Mage (ranged), Paladin, Dragon Knight.
 
 ## Files
 
-- `index.html` - page, HUD markup and all game code (config, rules, three.js scene) in one module
+- `index.html` - page, HUD markup and all game code (config, rules, three.js scene) in one module. It also contains three.js r160 (MIT license) and the grass texture, embedded as base64, so the file is self-contained and about 3 MB.
 - `style.css` - HUD styles
 
 All game code is inline in `index.html` so that the game also runs when the file is opened directly from disk. Chrome blocks separate local module files on `file://` pages.
